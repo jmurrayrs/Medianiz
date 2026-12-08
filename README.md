@@ -7,9 +7,11 @@
 A lightweight implementation of the mediator pattern for .NET applications, designed to simplify in-process messaging.
 
 ## Release Versions
+
+- **11.x** adds a .NET 11 (`net11.0`) build alongside the existing .NET Standard 2.1 (`netstandard2.1`) build. Starting with this release, the NuGet package’s major version identifies the latest .NET version that Medianiz explicitly targets.
 - **2.2.1:** Fixed handler discovery for `services.AddMedianiz(config => config.RegisterHandlersFromAssembly(typeof(Program)))` in WebAPI/DDD solutions. Medianiz now scans the non-framework assemblies referenced by the marker assembly, so handlers from layers such as Application are registered automatically.
-- **2.2.0:**  Some libraries were updated and RegisterHandlersFromAssembly was implemented.
-- **2.1.0:**  Some libraries were updated and Medianiz has implementation of Pipeline Behaviors.
+- **2.2.0:** Some libraries were updated and RegisterHandlersFromAssembly was implemented.
+- **2.1.0:** Some libraries were updated and Medianiz has implementation of Pipeline Behaviors.
 
 ## Pipeline Behaviors
 
@@ -27,7 +29,7 @@ This feature is useful for implementing concerns such as:
 
 ### Concept
 
-A *Pipeline Behavior* wraps the execution of a request handler and can:
+A _Pipeline Behavior_ wraps the execution of a request handler and can:
 
 - Execute code **before** the handler
 - Execute code **after** the handler
@@ -53,7 +55,6 @@ public interface IPipelineBehavior<in TRequest, TResponse>
     );
 }
 ```
-
 
 # DOCUMENTATION
 
@@ -82,6 +83,7 @@ builder.Services.AddMedianiz(typeof(MyCommandHandler));
 ```
 
 For multi-project solutions:
+
 ```csharp
 // Reference assemblies by project name
 builder.Services.AddMedianizFromAssemblies("MyApp.Application");
@@ -90,11 +92,13 @@ builder.Services.AddMedianizFromAssemblies("MyApp.Application");
 ### 2. Define Commands and Handlers
 
 **Command:**
+
 ```csharp
 public record CreateUserCommand(string Email) : IRequest<Guid>;
 ```
 
 **Handler:**
+
 ```csharp
 public class CreateUserHandler : IRequestHandler<CreateUserCommand, Guid>
 {
@@ -109,11 +113,13 @@ public class CreateUserHandler : IRequestHandler<CreateUserCommand, Guid>
 ### 3. Define Events and Handlers
 
 **Event:**
+
 ```csharp
 public record UserCreatedEvent(Guid UserId) : INotification;
 ```
 
 **Handler:**
+
 ```csharp
 public class UserCreatedHandler : INotificationHandler<UserCreatedEvent>
 {
@@ -128,6 +134,7 @@ public class UserCreatedHandler : INotificationHandler<UserCreatedEvent>
 ### 4. Use in ASP.NET Core
 
 **Controller Example:**
+
 ```csharp
 [ApiController]
 [Route("users")]
@@ -228,4 +235,4 @@ Pull requests are welcome. For major changes, please open an issue first.
 
 ## License
 
-GPL 3.0 - See [LICENSE]((https://www.gnu.org/licenses/licenses.en.html)) for details.
+GPL 3.0 - See [LICENSE](https://www.gnu.org/licenses/licenses.en.html) for details.
